@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{details.title}} | TetherBox</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        display: ['Bebas Neue', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            500: '#8b5cf6', // Violet
+                            600: '#7c3aed',
+                            900: '#4c1d95',
+                            accent: '#f59e0b', // Amber/Gold
+                        },
+                        dark: {
+                            bg: '#050505',
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 1.2s ease-out forwards',
+                        'slide-up': 'slideUp 0.8s ease-out forwards',
+                        'pulse-slow': 'pulseSlow 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(40px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        pulseSlow: {
+                            '0%, 100%': { opacity: '0.4' },
+                            '50%': { opacity: '0.7' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body { background-color: #050505; color: white; overflow-x: hidden; }
+        
+        /* CINEMATIC GRAIN */
+        .film-grain {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 50; opacity: 0.05;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* HERO FADE MASK */
+        .hero-mask {
+            background: linear-gradient(to bottom, rgba(5,5,5,0) 0%, rgba(5,5,5,0.2) 50%, #050505 100%);
+        }
+        
+        .hero-mask-horizontal {
+            background: linear-gradient(to right, #050505 0%, rgba(5,5,5,0.8) 20%, transparent 100%);
+        }
+
+        .cast-avatar:hover {
+            transform: scale(1.1);
+            border-color: #8b5cf6;
+        }
+
+        .recommendation-card:hover .rec-overlay {
+            opacity: 1;
+        }
+        .recommendation-card:hover img {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-500 selection:text-white">
+
+    <div class="film-grain"></div>
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 transition-colors duration-300 bg-gradient-to-b from-black/90 to-transparent py-4">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="javascript:history.back()" class="group flex items-center gap-2 text-white/70 hover:text-white transition-colors">
+                <div class="bg-white/10 p-2 rounded-full group-hover:bg-brand-500 group-hover:text-white transition-all">
+                    <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                </div>
+                <span class="text-sm font-bold uppercase tracking-widest hidden md:block">Back to Results</span>
+            </a>
+            <a href="/" class="text-2xl font-bold tracking-tighter text-white/30 hover:text-white transition-colors font-display">TETHERBOX</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <div class="relative w-full h-[90vh] md:h-[85vh]">
+        <!-- Backdrop Image -->
+        <div class="absolute inset-0">
+            <img src="https://image.tmdb.org/t/p/original/{{details.backdrop_path}}" 
+                 class="w-full h-full object-cover animate-fade-in" 
+                 alt="Backdrop">
+            
+            <!-- Gradients -->
+            <div class="absolute inset-0 hero-mask z-10"></div>
+            <div class="absolute inset-0 hero-mask-horizontal z-10 hidden md:block"></div>
+        </div>
+
+        <!-- Content Container -->
+        <div class="relative z-20 container mx-auto px-6 h-full flex flex-col justify-end pb-12 md:pb-20 md:flex-row md:items-end md:gap-12">
+            
+            <!-- Poster (Floating) -->
+            <div class="hidden md:block w-72 rounded-xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.8)] ring-1 ring-white/10 transform hover:scale-105 transition-transform duration-500 mb-2 animate-slide-up">
+                <img src="https://image.tmdb.org/t/p/w500/{{details.poster_path}}" class="w-full" alt="Poster">
+            </div>
+
+            <!-- Details Text -->
+            <div class="max-w-4xl mb-2 animate-slide-up" style="animation-delay: 0.2s;">
+                <!-- Metadata Badges -->
+                <div class="flex flex-wrap items-center gap-4 mb-6 text-sm font-bold tracking-wide">
+                    <span class="px-3 py-1 rounded bg-white/10 backdrop-blur-md border border-white/10 text-gray-200">{{details.release_date}}</span>
+                    <span class="px-3 py-1 rounded bg-white/10 backdrop-blur-md border border-white/10 text-gray-200">{{details.original_language}}</span>
+                    <span class="px-3 py-1 rounded bg-white/10 backdrop-blur-md border border-white/10 text-gray-200">{{details.runtime}}m</span>
+                    
+                    <div class="flex items-center gap-1.5 text-brand-accent ml-2">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <span class="text-white text-lg">{{details.vote_average}}</span>
+                    </div>
+                </div>
+
+                <!-- Title -->
+                <h1 class="text-6xl md:text-8xl font-black mb-4 leading-[0.9] tracking-tight font-display text-transparent bg-clip-text bg-gradient-to-br from-white via-white to-gray-500 drop-shadow-2xl">
+                    {{details.title}}
+                </h1>
+
+                <!-- Tagline -->
+                <p class="text-xl md:text-2xl text-brand-400 italic mb-8 font-serif opacity-90">"{{details.tagline}}"</p>
+
+                <!-- Overview -->
+                <div class="mb-10 max-w-2xl">
+                    <p class="text-lg text-gray-300 font-light leading-relaxed">
+                        {{details.overview}}
+                    </p>
+                    
+                </div>
+
+                <!-- Buttons -->
+                <div class="flex flex-wrap gap-4">
+                    <button class="bg-white text-black px-8 py-4 rounded-full font-bold text-lg hover:bg-brand-400 hover:scale-105 transition-all flex items-center gap-3 shadow-[0_0_30px_rgba(255,255,255,0.2)]">
+                        <i data-lucide="play" class="w-5 h-5 fill-current"></i>
+                        Play Trailer
+                    </button>
+                    <button class="px-8 py-4 rounded-full font-bold text-white border border-white/20 hover:bg-white/10 hover:border-brand-500 transition-all flex items-center gap-3 backdrop-blur-sm">
+                        <i data-lucide="plus" class="w-5 h-5"></i>
+                        Add to Watchlist
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="container mx-auto px-6 py-20 relative z-20">
+        
+        <!-- CAST SECTION -->
+        <div class="mb-20">
+            <h3 class="text-gray-500 uppercase text-xs font-bold tracking-widest mb-6 flex items-center gap-2">
+                <span class="w-8 h-[1px] bg-brand-500"></span> Top Cast
+            </h3>
+            <div class="flex gap-8 overflow-x-auto pb-4 scrollbar-hide">
+                <!-- Cast 1 -->
+                {% for cast in casts %}
+                <div class="text-center min-w-[100px]">
+                    <div class="w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden border-2 border-transparent transition-all cast-avatar mx-auto mb-3">
+                        <img src="https://image.tmdb.org/t/p/w200/{{cast.profile_path}}" class="w-full h-full object-cover">
+                    </div>
+                    <p class="text-sm font-bold text-white">{{cast.name}}</p>
+                    <p class="text-xs text-gray-500">{{cast.character}}</p>
+                </div>
+                {% endfor%}
+            </div>
+        </div>
+        
+
+        <!-- RECOMMENDATIONS SECTION -->
+        <div class="border-t border-white/5 pt-12">
+            <div class="flex items-center justify-between mb-10">
+                <h2 class="text-2xl md:text-3xl font-display font-bold tracking-wide flex items-center gap-3">
+                    <span class="w-1.5 h-8 bg-brand-500 rounded-full shadow-[0_0_15px_#8b5cf6]"></span>
+                    YOU MIGHT ALSO LIKE
+                </h2>
+                <div class="flex gap-2">
+                    <button class="p-2 rounded-full border border-white/10 hover:bg-white/10 transition-colors"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+                    <button class="p-2 rounded-full border border-white/10 hover:bg-white/10 transition-colors"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+
+                <!-- Rec Card 1 -->
+                {%for recon in recommendation%}
+                <a href="/detail/{{recon.media_type}}/{{recon.id}}" class="block group recommendation-card relative rounded-lg overflow-hidden bg-gray-900 border border-white/5">
+                    <div class="aspect-[2/3] overflow-hidden">
+                        <img src="https://image.tmdb.org/t/p/w500/{{recon.poster_path}}" class="w-full h-full object-cover transition-transform duration-500">
+                        <div class="rec-overlay absolute inset-0 bg-black/60 opacity-0 transition-opacity duration-300 flex items-center justify-center">
+                            <i class="w-10 h-10 text-white"></i>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-white/5">
+                        <h4 class="font-bold text-sm text-gray-200 truncate">{{recon.title}}</h4>
+                        <div class="flex items-center justify-between mt-1">
+                            <span class="text-xs text-gray-500">{{recon.release_date}}</span>
+                            <span class="text-xs font-bold text-brand-400">{{recon.vote_average}}</span>
+                        </div>
+                    </div>
+                </a>
+                {%endfor%}
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-12 bg-black">
+        <div class="container mx-auto px-6 text-center text-gray-600 text-sm">
+            <p>&copy; 2025 TetherBox. Data by TMDB.</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TetherBox | Connect with your next story</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        display: ['Bebas Neue', 'sans-serif'], // Added for cinematic headers
+                    },
+                    colors: {
+                        brand: {
+                            500: '#8b5cf6', // Violet
+                            600: '#7c3aed',
+                            900: '#4c1d95',
+                            accent: '#f59e0b', // Amber/Gold for "Cinema Light" feel
+                        },
+                        dark: {
+                            bg: '#050505', // Almost pure black
+                            card: '#121212', 
+                        }
+                    },
+                    animation: {
+                        'float': 'float 8s ease-in-out infinite',
+                        'float-delayed': 'float 8s ease-in-out 4s infinite',
+                        'marquee': 'marquee 80s linear infinite',
+                        'scroll-diag': 'scrollDiag 60s linear infinite',
+                        'pulse-glow': 'pulseGlow 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0) scale(1)' },
+                            '50%': { transform: 'translateY(-20px) scale(1.1)' },
+                        },
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        },
+                        scrollDiag: {
+                            '0%': { transform: 'translateY(0) translateX(0)' },
+                            '100%': { transform: 'translateY(-50%) translateX(-10%)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: '0.4' },
+                            '50%': { opacity: '0.8' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050505;
+            color: white;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* 1. CINEMATIC FILM GRAIN */
+        /* Adds that textured, "shot on film" look */
+        .film-grain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50; /* Top layer */
+            opacity: 0.07;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* 2. BACKGROUND KINETIC TYPOGRAPHY */
+        /* The "busy" layer of scrolling genre text */
+        .bg-text-layer {
+            position: fixed;
+            top: -50%;
+            left: -10%;
+            width: 150%;
+            height: 200%;
+            z-index: 0;
+            transform: rotate(-10deg);
+            opacity: 0.03; /* Kept subtle so it doesn't kill readability */
+            pointer-events: none;
+            line-height: 1;
+        }
+        
+        .bg-text-row {
+            white-space: nowrap;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 8rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #4c1d95; border-radius: 4px; }
+
+        /* Glassmorphism - Enhanced for visibility against busy BG */
+        .glass {
+            background: rgba(18, 18, 18, 0.65); /* Darker base */
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #f59e0b, #c084fc, #6366f1); /* Added Gold for cinematic feel */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: textShine 5s linear infinite;
+        }
+
+        @keyframes textShine {
+            to { background-position: 200% center; }
+        }
+
+        .movie-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.4);
+            z-index: 20;
+        }
+
+        .marquee-container {
+            mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- FILM GRAIN OVERLAY -->
+    <div class="film-grain"></div>
+
+    <!-- BACKGROUND BUSY LAYER (Kinetic Typography) -->
+    <div class="bg-text-layer">
+        <div class="bg-text-row animate-scroll-diag" style="animation-duration: 40s;">
+            ACTION DRAMA THRILLER HORROR COMEDY ROMANCE SCIFI ACTION DRAMA THRILLER HORROR
+        </div>
+        <div class="bg-text-row animate-scroll-diag" style="animation-duration: 45s; animation-direction: reverse;">
+            BLOCKBUSTER INDIE CULT CLASSIC AWARD WINNING CINEMA BLOCKBUSTER INDIE CULT CLASSIC
+        </div>
+        <div class="bg-text-row animate-scroll-diag" style="animation-duration: 35s;">
+            ADVENTURE FANTASY MYSTERY CRIME DOCUMENTARY FAMILY ADVENTURE FANTASY MYSTERY
+        </div>
+        <div class="bg-text-row animate-scroll-diag" style="animation-duration: 50s; animation-direction: reverse;">
+            DIRECTOR CUT SCREENPLAY CINEMATOGRAPHY SOUNDTRACK CAST DIRECTOR CUT SCREENPLAY
+        </div>
+        <div class="bg-text-row animate-scroll-diag" style="animation-duration: 38s;">
+            HOLLYWOOD BOLLYWOOD ANIME NOIR SILENT FILM HOLLYWOOD BOLLYWOOD ANIME NOIR
+        </div>
+         <div class="bg-text-row animate-scroll-diag" style="animation-duration: 42s; animation-direction: reverse;">
+            STREAMING NOW THEATER PREMIERE EXCLUSIVE LIMITED STREAMING NOW THEATER PREMIERE
+        </div>
+    </div>
+
+    <!-- DYNAMIC LIGHTING BLOBS (The "Projector" feel) -->
+    <div class="fixed top-[-10%] left-[-10%] w-[500px] h-[500px] bg-brand-600/20 rounded-full blur-[120px] animate-float pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[120px] animate-float-delayed pointer-events-none z-0"></div>
+    <div class="fixed top-[20%] right-[20%] w-[300px] h-[300px] bg-brand-accent/10 rounded-full blur-[100px] animate-pulse-glow pointer-events-none z-0"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-40 transition-all duration-300 py-4 border-b border-transparent">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold flex items-center gap-2 group relative z-50">
+                <div class="w-8 h-8 bg-gradient-to-tr from-brand-500 to-brand-900 rounded-lg flex items-center justify-center group-hover:rotate-12 transition-transform shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                    <i data-lucide="clapperboard" class="text-white w-4 h-4"></i>
+                </div>
+                <span class="tracking-tight font-display text-3xl">TETHER<span class="text-brand-500">BOX</span></span>
+            </a>
+            
+            <div class="hidden md:flex gap-8 text-slate-400 text-sm font-medium relative z-50">
+                <a href="#features" class="hover:text-white hover:shadow-[0_0_20px_rgba(255,255,255,0.3)] transition-all">FEATURES</a>
+                <a href="#trending" class="hover:text-white hover:shadow-[0_0_20px_rgba(255,255,255,0.3)] transition-all">TRENDING</a>
+                
+            </div>
+
+            <div class="flex items-center gap-4 relative z-50">
+                <a href="#" class="hidden md:block text-slate-300 hover:text-white text-sm font-medium">LOG IN</a>
+                <a href="#" class="bg-white text-black px-6 py-2 rounded-full text-sm font-bold transition-all hover:bg-brand-accent hover:scale-105 shadow-[0_0_20px_rgba(255,255,255,0.2)]">
+                    START TETHER
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-32 pb-20 overflow-hidden z-10">
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/80 border border-brand-500/30 text-brand-300 text-xs font-bold tracking-widest uppercase mb-8 backdrop-blur-md shadow-lg">
+                <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse box-shadow-[0_0_10px_red]"></span>
+                Live on Fyve Hub
+            </div>
+            
+            <h1 class="text-6xl md:text-8xl font-black mb-6 leading-none font-display tracking-wide drop-shadow-2xl">
+                THE STORY <br />
+                <span class="text-gradient" id="dynamic-text">STARTS HERE.</span>
+            </h1>
+            
+            <p class="text-slate-300 text-lg md:text-xl max-w-2xl mx-auto mb-10 font-light leading-relaxed drop-shadow-md">
+                Your personal cinema curator. Powered by advanced algorithms to find the movies you didn't know you needed.
+            </p>
+
+            <!-- Search Interface -->
+            <div class="max-w-xl mx-auto relative group z-20">
+                <div class="absolute -inset-1 bg-gradient-to-r from-brand-600 via-brand-accent to-brand-600 rounded-full blur opacity-40 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-pulse-glow"></div>
+                <div class="relative flex items-center">
+                    <form action="search_result" method="get" class="w-full "> 
+                    <input type="text" name="query" placeholder="Type a movie or tv show..." class="w-full bg-black/80 backdrop-blur-xl text-white pl-6 pr-14 py-4 rounded-full border border-slate-700 focus:outline-none focus:border-brand-500 transition-all placeholder-slate-500 shadow-2xl text-lg ">   
+                    <button class="absolute right-2 p-5 bg-brand-600 rounded-full hover:bg-brand-500 transition-colors shadow-[0_0_15px_rgba(124,58,237,0.5)] center">
+                        <i data-lucide="search" class="w-5 h-5 text-white"></i>
+                    </button>
+                    </form> 
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Infinite Scroll Movie Marquee -->
+    <section id="trending" class="py-16 border-y border-white/5 bg-black/40 backdrop-blur-sm z-10 relative">
+        <div class="flex items-center justify-between container mx-auto px-6 mb-8">
+            <h2 class="text-2xl font-display tracking-widest text-white flex items-center gap-2">
+                <span class="w-1 h-6 bg-brand-500 block"></span>
+                TRENDING MOVIES AND TV SHOWS
+            </h2>
+            <div class="flex gap-2">
+                <button class="p-2 rounded-full border border-white/10 hover:bg-white/10"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+                <button class="p-2 rounded-full border border-white/10 hover:bg-white/10"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+            </div>
+        </div>
+        
+        <div class="marquee-container overflow-hidden relative">
+            <div class="flex gap-8 w-max animate-marquee hover:[animation-play-state:paused]" id="movie-marquee">
+                <!-- Javascript will duplicate these -->
+                <!-- Card 1 -->
+                {% for movie in trending %}
+                <a href="detail/{{movie.media_type}}/{{movie.id}}"> 
+                <div class="relative w-48 md:w-56 aspect-[2/3] rounded-lg overflow-hidden movie-card cursor-pointer border border-white/10">
+                    <img src="https://image.tmdb.org/t/p/w500/{{movie.poster_path}}" class="w-full h-full object-cover" alt="Movie">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 p-4">
+                        {%if movie.genre%}
+                        <span class="text-xs font-bold text-brand-400 mb-1 block">{{movie.genre}}</span>
+                        {%endif%}
+                        {%if movie.title %}
+                        <span class="font-display text-2xl tracking-wide leading-none">{{ movie.title }}</span>
+                        {%else%}
+                        <span class="font-display text-2xl tracking-wide leading-none">{{ movie.name }}</span>
+                        {%endif%}
+                    </div>
+                </div>
+                </a>
+                {%endfor%}
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-24 container mx-auto px-6 relative z-10">
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Card 1 -->
+            <div class="glass p-8 rounded-2xl hover:bg-white/5 transition-all group border border-white/5">
+                <div class="w-14 h-14 bg-brand-900/40 rounded-xl flex items-center justify-center mb-6 text-brand-400 group-hover:scale-110 transition-transform shadow-[0_0_20px_rgba(139,92,246,0.2)]">
+                    <i data-lucide="sparkles" class="w-7 h-7"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-3 font-display tracking-wide">PEAK MATCHMAKING</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Our algorithm analyzes plot structures, color grading, and directing styles to match you with movies that feel right.
+                </p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="glass p-8 rounded-2xl hover:bg-white/5 transition-all group border border-white/5">
+                <div class="w-14 h-14 bg-blue-900/40 rounded-xl flex items-center justify-center mb-6 text-blue-400 group-hover:scale-110 transition-transform shadow-[0_0_20px_rgba(37,99,235,0.2)]">
+                    <i data-lucide="users" class="w-7 h-7"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-3 font-display tracking-wide">SQUAD SYNC</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Create a "Room". Swipe on movies. We find the one movie everyone in the group agrees on. No more arguments.
+                </p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="glass p-8 rounded-2xl hover:bg-white/5 transition-all group border border-white/5">
+                <div class="w-14 h-14 bg-amber-900/40 rounded-xl flex items-center justify-center mb-6 text-amber-400 group-hover:scale-110 transition-transform shadow-[0_0_20px_rgba(245,158,11,0.2)]">
+                    <i data-lucide="clapperboard" class="w-7 h-7"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-3 font-display tracking-wide">AURA</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Deep dive into a world of peak cinema recommendations, create your own personal watchlist.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- Call To Action -->
+    <section class="py-32 relative overflow-hidden z-10">
+        <div class="absolute inset-0 bg-gradient-to-t from-brand-900/40 to-transparent"></div>
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <h2 class="text-5xl md:text-7xl font-display mb-8 tracking-wide">CUT TO THE CHASE.</h2>
+            <button class="bg-white text-black px-10 py-5 rounded-full font-bold text-xl hover:bg-brand-400 hover:scale-105 transition-all shadow-[0_0_40px_rgba(255,255,255,0.3)]">
+                JOIN TETHERBOX FREE
+            </button>
+            <p class="mt-8 text-slate-500 text-sm uppercase tracking-widest">Beta stage</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-12 bg-black/80 backdrop-blur-md relative z-10">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <i data-lucide="film" class="text-brand-500 w-5 h-5"></i>
+                <span class="font-display text-xl tracking-wide">TetherBox</span>
+            </div>
+            <div class="text-slate-500 text-sm">
+                &copy; 2025 TetherBox Inc. Cut. Print. Check the Gate.<hr>
+                       Data by Tmdb
+            </div>
+            <div class="flex gap-6">
+                <a href="https://x.com/fyve_grinds" class="text-slate-400 hover:text-white transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                <a href="https://www.instagram.com/jsk.fyve/" class="text-slate-400 hover:text-white transition-colors"><i data-lucide="github" class="w-5 h-5"></i></a>
+                <a href="https://github.com/0x-fyve" class="text-slate-400 hover:text-white transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // 1. Dynamic Text Typing/Cycle Effect
+        const phrases = ["STARTS HERE.", "IS WAITING.", "GOES DEEPER.", "CONNECTS US."];
+        let phraseIndex = 0;
+        const textElement = document.getElementById('dynamic-text');
+        
+        setInterval(() => {
+            textElement.style.opacity = '0';
+            setTimeout(() => {
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                textElement.innerText = phrases[phraseIndex];
+                textElement.style.opacity = '1';
+            }, 500); // Wait for fade out
+        }, 4000); 
+
+        // 2. Navbar Scroll Glass Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass');
+                navbar.classList.remove('py-4', 'border-transparent');
+                navbar.classList.add('py-3', 'border-white/10');
+            } else {
+                navbar.classList.remove('glass', 'py-3', 'border-white/10');
+                navbar.classList.add('py-4', 'border-transparent');
+            }
+        });
+
+        // 3. Infinite Marquee Duplication Logic
+        const marquee = document.getElementById('movie-marquee');
+        const content = marquee.innerHTML;
+        marquee.innerHTML = content + content + content + content; // Quadruple it for smooth infinite scroll on wide screens
+        
+        // 4. Parallax Effect for Background Text
+        document.addEventListener('mousemove', (e) => {
+            const moveX = (e.clientX * -0.01);
+            const moveY = (e.clientY * -0.01);
+            document.querySelector('.bg-text-layer').style.transform = `rotate(-10deg) translate(${moveX}px, ${moveY}px)`;
+        });
+
+        // 5. SEARCH FUNCTIONALITY (Added This Logic)
+        function handleHeroSearch() {
+            const query = document.getElementById('hero-search-input').value.trim();
+            if (query) {
+                // If you are using Django URLs, you might change this later
+                // For now, it goes to the separate search results page we made.
+                // In a real Django app, you'd use: window.location.href = `/search/?q=${encodeURIComponent(query)}`;
+                window.location.href = `search_results.html?q=${encodeURIComponent(query)}`;
+            }
+        }
+
+        // Add "Enter" key listener
+        document.getElementById('hero-search-input').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                handleHeroSearch();
+            }
+        });
+
+
+    </script>
+</body>
+</html>

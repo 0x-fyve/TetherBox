@@ -182,7 +182,7 @@
                 {% for cast in casts %}
                 <div class="text-center min-w-[100px]">
                     <div class="w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden border-2 border-transparent transition-all cast-avatar mx-auto mb-3">
-                        <img src="https://image.tmdb.org/t/p/w200/{{cast.profile_path}}" class="w-full h-full object-cover">
+                        <a href= "/detail/person/{{cast.id}}"><img src="https://image.tmdb.org/t/p/w200/{{cast.profile_path}}" class="w-full h-full object-cover"></a>
                     </div>
                     <p class="text-sm font-bold text-white">{{cast.name}}</p>
                     <p class="text-xs text-gray-500">{{cast.character}}</p>
@@ -235,9 +235,10 @@
             <p>&copy; 2025 TetherBox. Data by TMDB.</p>
         </div>
     </footer>
-
+    
     <script>
         lucide.createIcons();
     </script>
+    
 </body>
 </html>

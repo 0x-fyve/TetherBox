@@ -218,3 +218,55 @@ def tv_detail(request, id):
     }        
 
     return render(request, 'tv_detail.html', context)      
+
+def person(request, id):
+    casts = []
+    tv = []
+    url = f"https://api.themoviedb.org/3/person/{id}"
+    params = {
+        "api_key": api_key,
+        "language": "en-us",
+        "append_to_response": "movie_credits,tv_credits"
+    }
+
+    response = requests.get(url, params=params)
+    if response.status_code == 200:
+        details = response.json()
+        movie_credits = response.json().get('movie_credits')
+        tv_credits = response.json().get('tv_credits')
+
+        
+
+        if movie_credits:
+            castss = movie_credits.get('cast', [])
+
+            known_for = sorted(castss, 
+            key=lambda x: x.get("popularity", 0), 
+            reverse=True) #sort by popularity
+
+            known_for = known_for[:12]
+
+            casts = sorted(castss, 
+            key=lambda x: x.get("release_date", 0), 
+            reverse=True)[:6] #sort by popularity
+
+
+        if tv_credits:
+            tvs = tv_credits.get('cast', [])
+
+            tv = sorted(tvs, 
+            key=lambda x: x.get("release_date", 0), 
+            reverse=True)[:6] #sort by popularity
+
+        count = len(castss) + len(tvs)    
+
+           
+
+    context = {
+        "details": details,
+        "casts": casts,
+        "known_for": known_for,
+        "tv": tv,
+        "count": count
+    }
+    return render(request, 'person.html', context)

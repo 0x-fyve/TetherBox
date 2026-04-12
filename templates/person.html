@@ -1,0 +1,360 @@
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>{{details.name}} | TetherBox</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        display: ['Bebas Neue', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            500: '#8b5cf6', // Violet
+                            600: '#7c3aed',
+                            900: '#4c1d95',
+                            accent: '#f59e0b', // Gold
+                        },
+                        dark: {
+                            bg: '#050505',
+                            card: '#121212'
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 1s ease-out forwards',
+                        'slide-up': 'slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards', // Smoother easing
+                        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+                        'slow-zoom': 'slowZoom 20s linear infinite alternate',
+                    },
+                    keyframes: {
+                        fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+                        slideUp: { '0%': { transform: 'translateY(40px)', opacity: '0' }, '100%': { transform: 'translateY(0)', opacity: '1' } },
+                        pulseGlow: { '0%, 100%': { opacity: '0.1' }, '50%': { opacity: '0.3' } },
+                        slowZoom: { '0%': { transform: 'scale(1)' }, '100%': { transform: 'scale(1.1)' } }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body { background-color: #050505; color: white; overflow-x: hidden; }
+        
+        /* 1. CINEMATIC TEXTURE */
+        .film-grain {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 50; opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* 2. GLASS CARD */
+        .glass-panel {
+            background: rgba(20, 20, 20, 0.4);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            transition: border-color 0.3s ease;
+        }
+        .glass-panel:hover {
+            border-color: rgba(139, 92, 246, 0.3);
+        }
+
+        /* 3. TIMELINE DESIGN */
+        .timeline-line {
+            position: absolute; left: 23px; top: 20px; bottom: 20px; width: 2px;
+            background: linear-gradient(to bottom, #8b5cf6 0%, rgba(255,255,255,0.1) 100%);
+        }
+        
+        .role-pill {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .role-pill:hover { 
+            background: rgba(139, 92, 246, 0.15); 
+            border-color: rgba(139, 92, 246, 0.5); 
+            transform: translateX(5px);
+        }
+
+        /* Staggered Animation Delays */
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .delay-400 { animation-delay: 400ms; }
+        .delay-500 { animation-delay: 500ms; }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-500 selection:text-white">
+
+    <div class="film-grain"></div>
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 transition-colors duration-300 bg-gradient-to-b from-black/80 to-transparent py-6">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            
+            <!-- ENHANCED BACK BUTTON -->
+            <a href="javascript:history.back()" class="group flex items-center gap-3 px-6 py-3 rounded-full bg-black/40 border border-white/10 hover:bg-brand-500/10 hover:border-brand-500 transition-all duration-300 backdrop-blur-md shadow-lg hover:shadow-[0_0_20px_rgba(139,92,246,0.3)]">
+                <i data-lucide="arrow-left" class="w-4 h-4 text-gray-400 group-hover:text-brand-400 transition-colors group-hover:-translate-x-1 duration-300"></i>
+                <span class="text-xs font-bold uppercase tracking-widest text-gray-300 group-hover:text-white transition-colors">Back</span>
+            </a>
+
+            <a href="index.html" class="text-2xl font-bold tracking-tighter text-white/30 hover:text-white transition-colors font-display hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.5)]">TETHERBOX</a>
+        </div>
+    </nav>
+
+    <!-- LIVING BACKGROUND LAYER -->
+    <div class="fixed inset-0 z-0 overflow-hidden">
+        <!-- Slow Zoom Animation applied here -->
+        <div class="absolute inset-0 animate-slow-zoom">
+            <img src="https://image.tmdb.org/t/p/original/tRS6jvPM9qPrrnx2KRp3ew96Yot.jpg" class="w-full h-full object-cover opacity-30 blur-2xl">
+        </div>
+        <!-- Gradient Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/90 to-[#050505]/50"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-[#050505] via-[#050505]/80 to-transparent"></div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="relative z-10 container mx-auto px-6 pt-32 pb-20">
+        
+        <div class="grid lg:grid-cols-[350px,1fr] gap-12 items-start">
+            
+            <!-- LEFT COLUMN: Profile Stats (Sticky) -->
+            <div class="sticky top-32 animate-slide-up">
+                <!-- Profile Image with Hover Glow -->
+                <div class="relative w-full aspect-[2/3] rounded-2xl overflow-hidden shadow-[0_20px_60px_-10px_rgba(0,0,0,0.7)] ring-1 ring-white/10 mb-8 group transition-all duration-500 hover:ring-brand-500/50">
+                    <img src="https://image.tmdb.org/t/p/w600_and_h900_bestv2/{{details.profile_path}}" 
+                         alt="Robert Pattinson" 
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    
+                    <!-- Social Links Float Up
+                    <div class="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-black via-black/80 to-transparent flex justify-center gap-4 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                        <a href="#" class="p-2.5 bg-white/10 rounded-full hover:bg-brand-500 hover:text-white transition-all hover:scale-110 border border-white/5"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="#" class="p-2.5 bg-white/10 rounded-full hover:bg-brand-500 hover:text-white transition-all hover:scale-110 border border-white/5"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                        <a href="#" class="p-2.5 bg-white/10 rounded-full hover:bg-brand-500 hover:text-white transition-all hover:scale-110 border border-white/5"><i data-lucide="globe" class="w-5 h-5"></i></a>
+                    </div> -->
+                </div>
+
+                <!-- Personal Info Card -->
+                <div class="glass-panel rounded-2xl p-6 space-y-5 animate-slide-up delay-100">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="w-1 h-4 bg-brand-500 rounded-full"></div>
+                        <h3 class="text-white text-sm font-bold uppercase tracking-widest">Personal Details</h3>
+                    </div>
+                    
+                    <div class="space-y-1">
+                        <span class="text-gray-500 text-xs uppercase font-bold tracking-wider">Known For</span>
+                        <p class="text-white font-medium text-lg">{{details.known_for_department}}</p>
+                    </div>
+                    
+                    <div class="space-y-1">
+                        <span class="text-gray-500 text-xs uppercase font-bold tracking-wider">Born</span>
+                        <p class="text-white font-medium text-lg">{{details.birthday}}</p>
+                    </div>
+
+                    <div class="space-y-1">
+                        <span class="text-gray-500 text-xs uppercase font-bold tracking-wider">Place of Birth</span>
+                        <p class="text-white font-medium text-lg">{{details.place_of_birth}}</p>
+                    </div>
+
+                    <div class="pt-4 border-t border-white/5">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400 text-sm font-medium">Total Credits</span>
+                            <span class="bg-brand-500/10 text-brand-300 px-3 py-1 rounded-full text-xs font-bold border border-brand-500/20">{{count}} Titles</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: Narrative Content -->
+            <div class="mt-4">
+                
+                <!-- Name Header with Staggered Reveal -->
+                <div class="animate-slide-up delay-100">
+                    <h1 class="text-6xl md:text-8xl font-black mb-4 font-display tracking-tight text-white drop-shadow-2xl leading-[0.9]">
+                        {{details.name}} <br />
+                    </h1>
+                </div>
+                <!-- Bio -->
+                <div class="mb-16 animate-slide-up delay-200">
+                    <div class="relative pl-6 border-l-2 border-brand-500/30">
+                        <p class="text-lg md:text-xl text-gray-300 font-light leading-relaxed mb-4">
+                            {{details.biography}}
+                       <!-- <button class="group text-brand-400 text-sm font-bold uppercase tracking-widest hover:text-white flex items-center gap-2 transition-colors">
+                            Read Full Biography 
+                            <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+                        </button>-->
+                    </div>
+                </div>
+
+                <!-- KNOWN FOR CAROUSEL -->
+                <div class="mb-20 animate-slide-up delay-300">
+                    <div class="flex items-center justify-between mb-8">
+                        <h3 class="text-white text-2xl font-bold font-display tracking-wide flex items-center gap-3">
+                            <span class="w-2 h-8 bg-brand-500 rounded-sm shadow-[0_0_15px_#8b5cf6]"></span>
+                            KNOWN FOR
+                        </h3>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <!-- Card 1 -->
+                        {%for known in known_for%}
+                        <a href="/detail/movie/{{known.id}}" class="group relative aspect-[2/3] rounded-xl overflow-hidden bg-gray-900 border border-white/10 shadow-lg hover:shadow-brand-500/10 transition-all duration-500">
+                            <img src="https://image.tmdb.org/t/p/w500/{{known.poster_path}}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60 group-hover:opacity-90 transition-opacity"></div>
+                            <div class="absolute bottom-0 p-4 w-full transform translate-y-2 group-hover:translate-y-0 transition-transform">
+                                <p class="text-white text-sm font-bold truncate">{{known.title}}</p>
+                                <p class="text-gray-400 text-xs font-medium">{{known.character}}</p>
+                            </div>
+                        </a>
+                        {%endfor%}
+                        
+                    </div>
+                </div>
+
+                <!-- INTERACTIVE TIMELINE -->
+                <div class="animate-slide-up delay-400">
+                    <div class="flex items-center justify-between mb-8">
+                        <h3 class="text-white text-2xl font-bold font-display tracking-wide flex items-center gap-3">
+                            <span class="w-2 h-8 bg-gray-700 rounded-sm"></span>
+                            ACTING HISTORY
+                        </h3>
+                        <div class="flex bg-white/5 p-1 rounded-full border border-white/10">
+                            <button id="moviesBtn" class="text-xs font-bold px-5 py-2 rounded-full bg-white text-black shadow-lg">Movies</button>
+                            <button id="tvBtn" class="text-xs font-bold px-5 py-2 rounded-full text-gray-400 hover:text-white transition-colors">TV Shows</button>
+                        </div>
+
+                    </div>
+
+                    <div id="moviesSection" class="relative pl-12 space-y-6">
+                        <!-- Connecting Line -->
+                        <div class="timeline-line"></div>
+
+                        <!-- 2024 -->
+                        {%for cast in casts%}
+                        <div class="relative group">
+                            <!-- Glowing Dot -->
+                            {% if cast == casts.0 %}
+                            <div class="absolute -left-[49px] mt-4 w-4 h-4 rounded-full bg-brand-500 border-4 border-[#050505] shadow-[0_0_15px_#8b5cf6] z-10 transition-transform group-hover:scale-125"></div>
+                            {%else%}
+                            <div class="absolute -left-[47px] mt-5 w-3 h-3 rounded-full bg-gray-600 border-2 border-[#050505] group-hover:bg-brand-500 group-hover:shadow-[0_0_10px_#8b5cf6] transition-all z-10"></div>
+                            {%endif%}
+                            <a href="/detail/movie/{{cast.id}}">
+                            <div class="role-pill p-5 rounded-2xl border border-white/5 bg-white/5 cursor-pointer flex items-center gap-6">
+                                <div class="text-center min-w-[50px]">
+                                    <span class="block text-white font-black text-xl">{{cast.release_date}}</span>
+                                </div>
+                                <div class="w-[1px] h-8 bg-white/10"></div>
+                                <div class="flex-grow">
+                                    <h4 class="font-bold text-lg text-white group-hover:text-brand-400 transition-colors">{{cast.title}}</h4>
+                                    <p class="text-sm text-gray-400">as {{cast.character}}</p>
+                                </div>
+                                <div class="opacity-0 group-hover:opacity-100 transition-opacity transform group-hover:translate-x-1">
+                                    <i data-lucide="chevron-right" class="w-6 h-6 text-brand-500"></i>
+                                </div>
+                                {% if cast.vote_average > 7 and cast.vote_average < 8.2  %}
+                                <span class="text-[10px] font-black tracking-widest bg-brand-500/10 text-brand-300 px-3 py-1 rounded border border-brand-500/20">BLOCKBUSTER</span>
+                                {% endif %}
+                                {% if cast.vote_average >= 8.2 %}
+                                <span class="text-[10px] font-black tracking-widest bg-white/5 text-gray-400 px-3 py-1 rounded border border-white/10">CRITICAL HIT</span>
+                                {% endif %}
+                            </div>
+                            </a>
+                        </div>
+                        {%endfor%}
+                    </div>
+            
+
+                    <div id="tvSection" style="display:none;" class="relative pl-12 space-y-6">
+                        <!-- Connecting Line -->
+                        <div class="timeline-line"></div>
+
+                        {%for cast in tv%}
+                        <div class="relative group">
+                            <!-- Glowing Dot -->
+                            {% if cast == tv.0 %}
+                            <div class="absolute -left-[49px] mt-4 w-4 h-4 rounded-full bg-brand-500 border-4 border-[#050505] shadow-[0_0_15px_#8b5cf6] z-10 transition-transform group-hover:scale-125"></div>
+                            {%else%}
+                            <div class="absolute -left-[47px] mt-5 w-3 h-3 rounded-full bg-gray-600 border-2 border-[#050505] group-hover:bg-brand-500 group-hover:shadow-[0_0_10px_#8b5cf6] transition-all z-10"></div>
+                            {%endif%}
+                            <a href ="/detail/tv/{{cast.id}}">
+                            <div class="role-pill p-5 rounded-2xl border border-white/5 bg-white/5 cursor-pointer flex items-center gap-6">
+                                <div class="text-center min-w-[50px]">
+                                    <span class="block text-white font-black text-xl">{{cast.first_air_date}}</span>
+                                </div>
+                                <div class="w-[1px] h-8 bg-white/10"></div>
+                                <div class="flex-grow">
+                                    <h4 class="font-bold text-lg text-white group-hover:text-brand-400 transition-colors">{{cast.name}}</h4>
+                                    <p class="text-sm text-gray-400">as {{cast.character}}</p>
+                                </div>
+                                <div class="opacity-0 group-hover:opacity-100 transition-opacity transform group-hover:translate-x-1">
+                                    <i data-lucide="chevron-right" class="w-6 h-6 text-brand-500"></i>
+                                </div>
+                                {% if cast.vote_average > 7 and cast.vote_average < 8.2  %}
+                                <span class="text-[10px] font-black tracking-widest bg-brand-500/10 text-brand-300 px-3 py-1 rounded border border-brand-500/20">BLOCKBUSTER</span>
+                                {% endif %}
+                                {% if cast.vote_average >= 8.2 %}
+                                <span class="text-[10px] font-black tracking-widest bg-white/5 text-gray-400 px-3 py-1 rounded border border-white/10">CRITICAL HIT</span>
+                                {% endif %}
+                            </div>
+                            </a>
+                        </div>
+                        {%endfor%}
+                    </div>                        
+
+                        
+                        <!--
+                    <button class="mt-8 w-full py-4 text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-white border border-dashed border-gray-800 hover:border-gray-600 hover:bg-white/5 rounded-2xl transition-all">
+                        Load Previous Years
+                    </button>-->
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-12 bg-black mt-10">
+        <div class="container mx-auto px-6 text-center text-gray-600 text-sm">
+            <p>&copy; 2025 TetherBox. Data by TMDB.</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        const moviesBtn = document.getElementById("moviesBtn");
+        const tvBtn = document.getElementById("tvBtn");
+
+        const moviesSection = document.getElementById("moviesSection");
+        const tvSection = document.getElementById("tvSection");
+
+        moviesBtn.addEventListener("click", () => {
+            moviesSection.style.display = "block";
+            tvSection.style.display = "none";
+
+            moviesBtn.classList.add("bg-white","text-black");
+            tvBtn.classList.remove("bg-white","text-black");
+        });
+
+        tvBtn.addEventListener("click", () => {
+            moviesSection.style.display = "none";
+            tvSection.style.display = "block";
+
+            tvBtn.classList.add("bg-white","text-black");
+            moviesBtn.classList.remove("bg-white","text-black");
+        });
+
+    </script>
+</body>
+</html>
